@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NoirCargo — Black Cargo Pants</title>
+  <meta name="description" content="NoirCargo - premium black cargo pants. Streetwear comfort, durable fabric, modern fit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f0f;
+      --card:#0f0f0f;
+      --muted:#9a9a9a;
+      --accent:#ffffff;
+      --accent-2:#bdbdbd;
+      --accent-3:#111111;
+      --radius:12px;
+      --container:1100px;
+      --transition:250ms cubic-bezier(.2,.9,.3,1);
+      --shadow: 0 8px 30px rgba(0,0,0,0.45);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--accent);
+      background: linear-gradient(180deg,#0b0b0b 0%, #111 100%);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      background-color:var(--bg);
+      font-size:16px;
+    }
+    .wrap{max-width:var(--container);margin:0 auto;padding:32px;}
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(15,15,15,0.6), rgba(15,15,15,0.2));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#111,#222);display:flex;align-items:center;justify-content:center;font-weight:700;
+      box-shadow:var(--shadow);
+    }
+    .logo span{font-size:18px;letter-spacing:1px;color:var(--accent-2)}
+    nav ul{display:flex;gap:20px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--accent-2);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:9px 14px;border-radius:10px;font-weight:700;color:var(--accent-2);cursor:pointer}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center;padding:64px 0}
+    .eyebrow{color:var(--accent-2);text-transform:uppercase;font-weight:700;letter-spacing:1px;font-size:12px}
+    h1{font-size:44px;margin:12px 0 14px;line-height:1.02;color:var(--accent)}
+    p.lead{color:var(--accent-2);font-size:16px;max-width:560px}
+    .buttons{display:flex;gap:12px;margin-top:18px}
+    .btn-primary{background:var(--accent);color:var(--card);padding:12px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(255,255,255,0.06)}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent-2);padding:12px 18px;border-radius:10px;cursor:pointer}
+    /* product card */
+    .product-card{background:linear-gradient(180deg,#0b0b0b,#0f0f0f);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .product-image{background:linear-gradient(135deg,#121212,#0a0a0a);height:420px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .product-image img{max-width:100%;height:auto;transform:scale(1);transition:transform var(--transition)}
+    .product-image:hover img{transform:scale(1.02)}
+    .price-row{display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+    .price{font-size:22px;font-weight:700}
+    .meta{font-size:13px;color:var(--muted)}
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:56px 0}
+    .feature{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+    .feature h4{margin:6px 0 2px}
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+    /* about & reviews */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:56px 0;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .review{background:rgba(255,255,255,0.02);padding:16px;border-radius:10px}
+    footer{padding:28px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+    /* contact form */
+    form{display:grid;gap:12px}
+    input,textarea{background:#0b0b0b;border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:10px;color:var(--accent)}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.25)}
+    button[type="submit"]{background:var(--accent);color:var(--card);border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+    /* responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr;gap:28px;padding:36px 0}
+      .product-image{height:360px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .wrap{padding:18px}
+    }
+    @media (max-width:640px){
+      h1{font-size:28px}
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .split{grid-template-columns:1fr}
+    }
+
+    /* mobile menu button */
+    .menu-toggle{display:none}
+    @media (max-width:960px){ .menu-toggle{display:block;background:transparent;border:none;color:var(--accent-2);font-weight:700} }
+
+    /* cart modal */
+    .modal{
+      position:fixed; inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.7));z-index:80;
+    }
+    .modal.show{display:flex}
+    .modal .card{background:var(--card);padding:20px;border-radius:14px;max-width:520px;width:94%}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>Nc</span></div>
+        <div>
+          <div style="font-weight:700;font-size:16px">NoirCargo</div>
+          <div style="font-size:12px;color:var(--accent-2)">Black Cargo Pants</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#product">Product</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="cta" id="open-cart">Cart</button>
+        <button class="menu-toggle" id="menuToggle">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="eyebrow">New drop</div>
+        <h1 id="hero-heading">NoirCargo — The Black Cargo Pants Made for Everyday Motion</h1>
+        <p class="lead">A modern slim-straight fit with reinforced pockets, water-resistant finish, and breathable fabric — built for style and built to last.</p>
+
+        <div class="buttons">
+          <button class="btn-primary" id="buyNow">Quick Buy — $79</button>
+          <a class="btn-secondary" href="#features" role="button">See details</a>
+        </div>
+
+        <div style="margin-top:22px;color:var(--muted);font-size:13px">
+          Free shipping on orders over $70 • 30-day returns
+        </div>
+
+        <div style="margin-top:28px">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center">
+              ⭐
+            </div>
+            <div>
+              <div style="font-weight:700">4.8/5 — 1,254 reviews</div>
+              <div style="color:var(--muted);font-size:13px">Trusted by streetwear fans worldwide</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="product-card" id="product" aria-labelledby="product-title">
+        <div class="product-image" role="img" aria-label="Black cargo pants">
+          <!-- Inline SVG product illustration as a placeholder. Replace with product photo. -->
+          <svg width="320" height="420" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#202020"/>
+                <stop offset="1" stop-color="#0a0a0a"/>
+              </linearGradient>
+            </defs>
+            <rect rx="20" width="320" height="420" fill="url(#g)"/>
+            <g fill="#111" transform="translate(40,40)">
+              <rect x="10" y="0" width="220" height="300" rx="14"></rect>
+              <rect x="24" y="40" width="192" height="6" rx="3" fill="#1e1e1e"></rect>
+              <rect x="28" y="64" width="72" height="140" rx="6" fill="#0e0e0e"></rect>
+              <rect x="120" y="64" width="72" height="140" rx="6" fill="#0e0e0e"></rect>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div id="product-title" style="font-weight:700">NoirCargo — Black Cargo Pants</div>
+              <div class="meta">Slim-straight • Durable ripstop • 4 pockets</div>
+            </div>
+            <div class="price">$79</div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="size" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--accent)">
+              <option>Size: S</option>
+              <option>Size: M</option>
+              <option>Size: L</option>
+              <option>Size: XL</option>
+            </select>
+            <select id="color" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--accent)">
+              <option>Black</option>
+              <option>Charcoal</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button class="btn-primary" id="addToCart">Add to cart</button>
+            <button class="btn-secondary" onclick="location.href='#contact'">Ask a question</button>
+          </div>
+
+          <div style="font-size:13px;color:var(--muted);padding-top:6px">
+            Ships in 2–4 business days • Secure checkout
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 style="margin-bottom:12px">Why NoirCargo</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Durable Ripstop</h4>
+          <div class="meta">High-performance fabric resists tearing, retains shape wash after wash.</div>
+        </div>
+        <div class="feature">
+          <h4>Functional Pockets</h4>
+          <div class="meta">Deep cargo pockets with secure closures—carry essentials without bulk.</div>
+        </div>
+        <div class="feature">
+          <h4>Comfort Fit</h4>
+          <div class="meta">Breathable lining and articulated knees for comfortable daily wear.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h3 style="margin:6px 0 8px">Designed for all-day wear</h3>
+          <p class="meta">Whether you’re commuting or exploring, NoirCargo blends utility and clean modern style.</p>
+        </div>
+        <div style="width:260px">
+          <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:12px">
+            <div style="font-weight:700">Free Shipping</div>
+            <div style="color:var(--muted);font-size:13px">On orders over $70</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- gallery -->
+      <div class="gallery" aria-hidden="true" style="margin-top:18px">
+        <img src="https://via.placeholder.com/600x400?text=Front" alt="Front view">
+        <img src="https://via.placeholder.com/600x400?text=Back" alt="Back view">
+        <img src="https://via.placeholder.com/600x400?text=Pocket+Detail" alt="Pocket detail">
+      </div>
+    </section>
+
+    <!-- split section: about + reviews -->
+    <section class="split">
+      <div>
+        <h3>Our story</h3>
+        <p class="meta">NoirCargo started from a simple idea: create cargo pants that look sleek and hold up to daily life. Every seam, pocket, and material choice was made for durability and aesthetic simplicity.</p>
+        <ul style="color:var(--muted);margin-top:12px">
+          <li>Ethically sourced fabric</li>
+          <li>Small-batch production</li>
+          <li>30-day returns</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 id="reviews">Customer reviews</h3>
+        <div class="review">
+          <div style="font-weight:700">“Best cargo pants I’ve owned.”</div>
+          <div style="color:var(--muted);font-size:13px">— Aisha, Dubai</div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="review">
+          <div style="font-weight:700">“Comfortable and stylish.”</div>
+          <div style="color:var(--muted);font-size:13px">— Omar, Cairo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" style="padding-top:28px">
+      <h3>Contact & wholesale</h3>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:20px">
+        <div>
+          <p class="meta">Have questions about fit, wholesale pricing, or collaborations? Send us a message — we reply within 24–48 hours.</p>
+          <form id="contactForm" onsubmit="event.preventDefault(); alert('Thanks — message sent (demo)')">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="4" placeholder="Message" required></textarea>
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+
+        <aside style="background:rgba(255,255,255,0.02);padding:18px;border-radius:12px">
+          <div style="font-weight:700">Wholesale & Retail</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px">Email: hello@noircargo.example</div>
+          <div style="color:var(--muted);font-size:13px">Instagram: @noircargo</div>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Location: Dubai (example)</div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="yr"></span> NoirCargo — All rights reserved</div>
+      <div style="color:var(--muted)">Privacy • Terms</div>
+    </footer>
+  </main>
+
+  <!-- cart modal -->
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Your cart</div>
+        <button onclick="closeCart()" style="background:transparent;border:none;color:var(--accent-2);cursor:pointer">Close</button>
+      </div>
+      <div style="margin-top:12px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:60px;height:60px;background:#0b0b0b;border-radius:8px;display:flex;align-items:center;justify-content:center">Nc</div>
+          <div>
+            <div style="font-weight:700">NoirCargo — Black Cargo Pants</div>
+            <div style="color:var(--muted);font-size:13px">Size: M • Black</div>
+          </div>
+          <div style="margin-left:auto;font-weight:700">$79</div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:flex-end">
+          <button onclick="checkout()" class="btn-primary">Checkout</button>
+          <button onclick="closeCart()" class="btn-secondary">Continue shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small utilities
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle && menuToggle.addEventListener('click', ()=>{
+      // Very small mobile menu action: show anchors using alert for demo
+      alert('Mobile menu — links: Product, Features, Reviews, Contact (demo). On implementation, add a sliding drawer here.');
+    });
+
+    function openCart(){
+      document.getElementById('cartModal').classList.add('show');
+      document.getElementById('cartModal').setAttribute('aria-hidden','false');
+    }
+    function closeCart(){
+      document.getElementById('cartModal').classList.remove('show');
+      document.getElementById('cartModal').setAttribute('aria-hidden','true');
+    }
+    document.getElementById('open-cart').addEventListener('click', openCart);
+    document.getElementById('addToCart').addEventListener('click', openCart);
+    document.getElementById('buyNow').addEventListener('click', ()=>{
+      // In real store, go to checkout. Here we open cart modal.
+      openCart();
+    });
+    function checkout(){
+      // placeholder action
+      alert('Checkout demo — integrate with Stripe/PayPal or your e-commerce platform.');
+      closeCart();
+    }
+
+    // smooth scroll for same-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const targetId = this.getAttribute('href').slice(1);
+        const el = document.getElementById(targetId);
+        if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
